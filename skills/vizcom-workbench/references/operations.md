@@ -12,6 +12,10 @@ Use the live tool schema as authority. All tool names here have prefix `vizcom_`
 - `download_drawing`: drawingId; downloads a thumbnail/preview, not guaranteed full-resolution or layered content.
 - `edit_region`: file, maskFile, drawingId, prompt; source/mask are same-sized PNGs. `make_region_mask` uses normalized rectangles (x/y/width/height in 0–1). For exact outside-mask preservation, provide sourceFile and maskFile to `publish_result`; the hard boundary can still show seams. Inspect design quality separately.
 
+## Local geometry review
+
+Locate the actual attachment points and intended placement on the clean source or model. If hard to read, make a guide from the matching view before generating. A mask selects the edit but the generated shape can still drift. Compare the source and output at native dimensions when available, including the transition at the mask edge. Check related views for the same operation, object placement and accessories, then review the final crop and record actual native and export dimensions separately.
+
 ## Board layout
 
 Coordinates are **centers, Y up**. For center (x,y), displayed width w and height h:

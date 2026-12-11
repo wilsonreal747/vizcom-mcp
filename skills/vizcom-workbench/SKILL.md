@@ -11,7 +11,7 @@ Help the designer and agent work on the same board. Use the installed MCP tools;
 
 1. Identify the requested board, source images, intended change and output count from the conversation. Reuse explicit authorization; do not ask again for routine steps already requested.
 2. Check that `vizcom_status` and the required tools are actually available. A config file or installed Skill is not proof the host loaded the MCP. If absent, follow the [repository installation instructions](https://github.com/wilsonreal747/vizcom-mcp#download-and-install), reload the host as needed, then inspect its tools again. Do not fabricate calls or success.
-3. Check status, then read the target board. `vizcom_list_boards` needs an organization ID and lists only 20 recently viewed boards. Do not infer a complete workspace inventory or invent IDs.
+3. Check status, then read the target board. When a workflow takes a board image, reuse the matching, authorized Drawing on that board before importing. `vizcom_list_boards` needs an organization ID and lists only 20 recently viewed boards. Do not infer a complete workspace inventory or invent IDs.
 4. Use only the user's authorized session. Windows Edge Default is the historically verified session source; desktop-app login, Mac and cloud hosts are not certified. Never request tokens in chat or put them in logs, repository files or feedback. Diagnose a missing authentication path before attempting paid work.
 
 Operate in the background. Do not activate windows, move the mouse, or fall back to browser clicking. Installation or layout requests alone do not authorize generation. An explicit request to generate does; resolve only missing inputs or material unsupported requirements.
@@ -35,14 +35,15 @@ The image tools do not expose an independent Original/aspectRatio control. `sour
 
 ## Handle failure and shared edits
 
-- Preserve returned drawing, prompt and output IDs and local receipt/journal paths. Poll a known job instead of submitting it again.
+- If an automatic approval review rejects an upload, report the asset, intended destination and stated reason. Continue the work that can use authorized existing drawings and keep the rejected upload blocked.
+- A read-only timeout allows a bounded reread. Preserve returned drawing, prompt and output IDs and local receipt/journal paths. Resolve unknown write outcomes by reading the original job or output IDs instead of submitting again.
 - A timeout without a promptId is an unknown submission outcome, not permission to retry. Read available receipts and board state. Studio jobs cannot reliably be recovered from drawingId using the current public tools; if unresolved, report the uncertainty and possible duplicate credit cost before any new submission.
 - Re-read before edits and use current `expectedUpdatedAt`. On a stale-write error, recompute from the new board; never defeat the check. These checks are not atomic collaborative locks.
 - A section does not automatically move or contain its nodes. Verify actual bounds, padding and separation. Preserve existing content and links; move only the requested scope.
-- Generation success is not design approval. Report what changed, where to find it, and any visual/technical limits. Do not claim screenshot verification from coordinate checks.
+- Review local geometry against the true attachment points and placement before accepting it. Use the [local edit checks](references/operations.md#local-geometry-review) for guide images, masks and related views. Keep generated candidates separate from reviewed selections.
 
 ## Keep the handoff small
 
-Return links/IDs for the target board and local outputs, the count submitted/completed/unknown, and any remaining blocker. Keep credentials and company artwork out of public feedback. Suggest a sanitized issue with expected versus actual behavior and reproduction steps; do not submit it or upload assets without authorization.
+Return source and result IDs or paths, actual native and exported dimensions for selected images, the count submitted/completed/unknown, and the checks actually performed. Coordinate checks, image review and design approval are separate evidence. Keep credentials and company artwork out of public feedback. Suggest a sanitized issue with expected versus actual behavior and reproduction steps; do not submit it or upload assets without authorization.
 
 Source and maintenance: [vizcom-mcp](https://github.com/wilsonreal747/vizcom-mcp). Keep this whole Skill folder together. On updates, compare the installed version with the chosen repository commit and preserve local customizations. Follow [maintenance checks](https://github.com/wilsonreal747/vizcom-mcp/blob/main/docs/SKILL-MAINTENANCE.md). MIT covers this code, not permission to use the upstream service; this is unofficial and subject to upstream terms and compatibility changes.

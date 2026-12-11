@@ -73,7 +73,7 @@ Optionally set `VIZCOM_ORGANIZATION_ID` to your actual workspace ID. First verif
 
 All x/y positions are centers, with positive Y pointing UP. Drawing display size uses workbenchSizeRatio. Creating a section does not automatically move nodes inside. Leave title margins and check containment and overlap after changes. API geometry checks do not replace visual review.
 
-Never blindly retry a mutation after timeout: preserve returned IDs and reconcile the same task to avoid duplicate credit usage. Timestamp checks are best effort, not atomic locks. Preserve original artwork, prompts and reference links. Generated images are candidates, not automatic design approval.
+Before importing, look for the matching authorized drawing on the target board. If an automatic review rejects an upload, report the asset, destination and stated reason. Resolve a timeout from the original IDs and receipts before any new submission. Timestamp checks are best effort, not atomic locks. Preserve original artwork, prompts and reference links. Use the companion Skill to review local geometry and select candidates.
 
 Additional tools include `vizcom_create_workbench`, `vizcom_create_section`, `vizcom_import_image` (PNG/JPEG/WebP), and `vizcom_update_prompt_node`. Input/output roots are enforced. Downloads are restricted to Vizcom hosts, reject redirects and never forward authentication to image URLs.
 
