@@ -10,11 +10,11 @@ Help the designer and agent work on the same board. Use the installed MCP tools;
 ## Start with the existing session
 
 1. Identify the requested board, source images, intended change and output count from the conversation. Reuse explicit authorization; do not ask again for routine steps already requested.
-2. Check that `vizcom_status` and the required tools are actually available. A config file or installed Skill is not proof the host loaded the MCP. If absent, follow the [repository installation instructions](https://github.com/wilsonreal747/vizcom-mcp#download-and-install), reload the host as needed, then inspect its tools again. Do not fabricate calls or success.
-3. Check status, then read the target board. When a workflow takes a board image, reuse the matching, authorized Drawing on that board before importing. `vizcom_list_boards` needs an organization ID and lists only 20 recently viewed boards. Do not infer a complete workspace inventory or invent IDs.
+2. Discover the required tools in the chat doing the work, run read-only `vizcom_status`, then read the target board with `vizcom_read_board`. If tools are missing or return `Transport closed`, use the host's supported reconnect or reload and repeat those checks. Another chat's success does not confirm this chat's connection. For initial setup see the [repository installation instructions](https://github.com/wilsonreal747/vizcom-mcp#download-and-install).
+3. Confirm the normal authorized sign-in only when status returns `AUTH_REQUIRED`. If status succeeds and the board read is denied, check the target board ID and its access permissions. Reuse matching authorized Drawings on that board before importing. `vizcom_list_boards` needs an organization ID and lists only 20 recently viewed boards.
 4. Use only the user's authorized session. Windows Edge Default is the historically verified session source; desktop-app login, Mac and cloud hosts are not certified. Never request tokens in chat or put them in logs, repository files or feedback. Diagnose a missing authentication path before attempting paid work.
 
-Operate in the background. Do not activate windows, move the mouse, or fall back to browser clicking. Installation or layout requests alone do not authorize generation. An explicit request to generate does; resolve only missing inputs or material unsupported requirements.
+Operate in the background. Use the GUI only for required human sign-in or an explicitly requested UI-only action. Verify MCP by reading status and the board in the executing chat. Installation or layout requests alone do not authorize generation. An explicit request to generate does; resolve only missing inputs or material unsupported requirements.
 
 ## Choose a workflow
 
@@ -36,7 +36,7 @@ The image tools do not expose an independent Original/aspectRatio control. `sour
 ## Handle failure and shared edits
 
 - If an automatic approval review rejects an upload, report the asset, intended destination and stated reason. Continue the work that can use authorized existing drawings and keep the rejected upload blocked.
-- A read-only timeout allows a bounded reread. Preserve returned drawing, prompt and output IDs and local receipt/journal paths. Resolve unknown write outcomes by reading the original job or output IDs instead of submitting again.
+- Retry a transient read-only status timeout once. Preserve returned drawing, prompt and output IDs and local receipt/journal paths. Resolve unknown write outcomes by reading the original job or output IDs instead of submitting again.
 - A timeout without a promptId is an unknown submission outcome, not permission to retry. Read available receipts and board state. Studio jobs cannot reliably be recovered from drawingId using the current public tools; if unresolved, report the uncertainty and possible duplicate credit cost before any new submission.
 - Re-read before edits and use current `expectedUpdatedAt`. On a stale-write error, recompute from the new board; never defeat the check. These checks are not atomic collaborative locks.
 - A section does not automatically move or contain its nodes. Verify actual bounds, padding and separation. Preserve existing content and links; move only the requested scope.

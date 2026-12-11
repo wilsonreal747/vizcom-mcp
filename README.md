@@ -62,7 +62,7 @@ Example MCP client configuration (replace paths with your own absolute paths):
 }
 ```
 
-Optionally set `VIZCOM_ORGANIZATION_ID` to your actual workspace ID. First verify `tools/list`, then `vizcom_status`, `vizcom_list_boards` and `vizcom_read_board`. Installing configuration does not prove a running agent loaded it. Cloud agents cannot access your local Edge profile or a local stdio process merely by downloading this repository; they need a compatible execution host and separately authorized authentication. Do not expose this server over an unauthenticated network bridge.
+Optionally set `VIZCOM_ORGANIZATION_ID` to your actual workspace ID. In the chat doing the work, verify `tools/list`, then call `vizcom_status` and `vizcom_read_board` on the target. Use `vizcom_list_boards` if you need to locate the board. For missing tools or `Transport closed`, follow [connection recovery](skills/vizcom-workbench/references/operations.md#recovery-and-limits). Cloud agents cannot access your local Edge profile or a local stdio process merely by downloading this repository; they need a compatible execution host and separately authorized authentication. Do not expose this server over an unauthenticated network bridge.
 
 ## Workflows
 

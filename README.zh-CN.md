@@ -58,7 +58,7 @@ MCP 客户端配置示例，路径替换成实际绝对路径：
 }
 ```
 
-可选 `VIZCOM_ORGANIZATION_ID` 使用自己的工作区 ID。接入后依次验证 `tools/list`、`vizcom_status`、`vizcom_list_boards` 和授权画板读取。配置存在不代表当前 Agent 已加载。Coze 等云端环境不会因下载源码而自动获得本地 stdio 进程或 Edge 会话；远程接入尚未提供。
+可选 `VIZCOM_ORGANIZATION_ID` 使用自己的工作区 ID。在实际执行的对话里依次检查 `tools/list`、`vizcom_status` 和目标画板读取 `vizcom_read_board`。需要定位画板时用 `vizcom_list_boards`。工具缺失或出现 `Transport closed` 时按[连接恢复](skills/vizcom-workbench/references/operations.md#recovery-and-limits)处理。Coze 等云端环境不会因下载源码而自动获得本地 stdio 进程或 Edge 会话；远程接入尚未提供。
 
 ## 使用和恢复
 
